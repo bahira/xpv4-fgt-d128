@@ -188,7 +188,7 @@ int main(void) {
             for (uint32_t i = 0; i < CHUNK; i++) {
                 uint32_t t = g * CHUNK + i; float s = 0; const float *k = K + (size_t)t * D;
                 for (int d = 0; d < D; d++) s += Q[d] * k[d];
-                ck++; if (s > l0max) { l0max = s; l0arg = t; }
+                if (i == 0) ck++; if (s > l0max) { l0max = s; l0arg = t; }
                 double w = exp((double)(s - m_best)); sum += w;
                 for (int d = 0; d < D; d++) acc[d] += w * (double)Vi8[(size_t)t * D + d] * Vsc[t];
             }

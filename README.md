@@ -29,7 +29,7 @@ below `m_best - DC` through theirs, the rest are evaluated exactly.
 ```
 Build+index: 5320.6 ms (D=128=127+norm, N=1048576, sigma=0.050)
 Brute force FP32: 316.6 ms  max=65.11642 arg=123456 (needle=123456)
-XPv4: 2.5 ms | hits=1/1 (arg=123456) | cos=1.000000 | dlogZ=0.00000 | chunks 256/65536 (0.391%)
+XPv4: 2.5 ms | hits=1/1 (arg=123456) | cos=1.000000 | dlogZ=0.00000 | chunks 16/65536 (0.024%)
 Bound check (UB >= true max): 0 violations over 69632 blocks
 exit 0
 ```
@@ -37,7 +37,7 @@ exit 0
 - **argmax exact**: XPv4 returns the planted needle, same as the exhaustive scan.
 - **Bound safety**: over all 4,096 pages and 65,536 chunks the bound never
   underestimates the true maximum (0 violations).
-- **Pruning**: 0.391% of chunks opened (the needle's page).
+- **Pruning**: 0.024% of chunks opened (16 chunks, the needle's page).
 
 ## Honest limits
 
